@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090c">
+  <meta name="description" content="Todo lo que buscas de mawlamf.cpm: GG, Instagram y comunidad de WhatsApp.">
+  <title>mawlamf.cpm | Todo lo que buscas</title>
+  <style>
+    :root { color-scheme:dark; --bg:#08090c; --panel:#12141a; --muted:#a9abb5; --line:#282a33; --gold:#d4bd80; }
+    * { box-sizing:border-box }
+    body { margin:0; min-height:100vh; padding:36px 18px; display:grid; place-items:center; color:#f8f8fa; background:radial-gradient(ellipse at 50% 8%,#242127 0,#101116 36%,var(--bg) 72%); font-family:system-ui,-apple-system,"Segoe UI",sans-serif }
+    main { width:min(100%,510px); text-align:center }
+    .avatar { width:154px; height:154px; object-fit:cover; border-radius:50%; border:2px solid #dedde2; box-shadow:0 0 0 7px #ffffff0c,0 14px 48px #0009 }
+    h1 { margin:23px 0 3px; font-size:clamp(30px,8vw,40px); letter-spacing:-1.2px }
+    .tagline { margin:0; color:#dedee3; font-size:19px }
+    .hint { margin:28px 0 13px; color:var(--muted); font-size:13px; letter-spacing:1.5px; text-transform:uppercase }
+    .links { display:grid; gap:12px }
+    .link { display:flex; align-items:center; gap:15px; min-height:76px; padding:14px 18px; border:1px solid var(--line); border-radius:17px; background:linear-gradient(135deg,#191b22,#111217); color:#fff; text-decoration:none; text-align:left; transition:transform .18s ease,border-color .18s ease,background .18s ease }
+    .link:hover,.link:focus-visible { transform:translateY(-2px); border-color:#bda969; background:#1c1d22; outline:none }
+    .icon { width:44px; height:44px; flex:0 0 44px; display:grid; place-items:center; border-radius:13px; color:#111; background:var(--gold); font-size:20px; font-weight:800 }
+    .wa .icon { color:white; background:#25d366 }
+    .ig .icon { color:white; background:linear-gradient(145deg,#7256d8,#e84479 55%,#f6a83d) }
+    .icon svg { width:27px; height:27px; display:block }
+    .copy { flex:1 }
+    .title { display:block; font-size:16px; font-weight:700 }
+    .sub { display:block; margin-top:2px; color:var(--muted); font-size:13px }
+    .arrow { color:#aaaab3; font-size:23px }
+    footer { margin-top:28px; color:#777984; font-size:12px }
+    .contact-fab { position:fixed; right:22px; bottom:22px; z-index:5; display:flex; align-items:center; gap:10px; min-height:58px; padding:0 20px; border:0; border-radius:999px; color:#10120f; background:var(--gold); box-shadow:0 8px 30px #0009; font:700 15px system-ui,sans-serif; cursor:grab; animation:float 3s ease-in-out infinite; touch-action:none; user-select:none }
+    .contact-fab.dragging { cursor:grabbing; animation:none }
+    .contact-fab .bubble-icon { font-size:22px }
+    @keyframes float { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-7px) } }
+    .dialog-backdrop { position:fixed; inset:0; z-index:10; display:none; place-items:center; padding:18px; background:#000a; backdrop-filter:blur(5px) }
+    .dialog-backdrop.open { display:grid }
+    .dialog { width:min(100%,470px); max-height:min(90vh,760px); overflow:auto; padding:25px; border:1px solid #343640; border-radius:22px; background:#12141a; box-shadow:0 24px 80px #000b; text-align:left }
+    .dialog-head { display:flex; justify-content:space-between; gap:12px; align-items:flex-start }
+    .dialog h2 { margin:0; font-size:23px }
+    .dialog-intro { margin:7px 0 19px; color:var(--muted); font-size:14px; line-height:1.5 }
+    .close { width:36px; height:36px; border:1px solid var(--line); border-radius:50%; color:white; background:#1a1c23; font-size:22px; cursor:pointer }
+    .field { margin:15px 0 }
+    .field > label,.field-label { display:block; margin-bottom:7px; font-size:14px; font-weight:650 }
+    input[type="text"],textarea { width:100%; padding:12px 13px; border:1px solid #373943; border-radius:11px; outline:none; color:white; background:#0d0f14; font:14px system-ui,sans-serif }
+    input[type="text"]:focus,textarea:focus { border-color:var(--gold) }
+    textarea { min-height:82px; resize:vertical }
+    .choices { display:grid; gap:8px }
+    .choice { display:flex; align-items:center; gap:10px; padding:11px 12px; border:1px solid #30323c; border-radius:12px; color:#e9e9ed; background:#171920; cursor:pointer }
+    .choice:has(input:checked) { border-color:var(--gold); background:#242219 }
+    .choice input { accent-color:var(--gold); width:17px; height:17px }
+    .check-row { display:flex; align-items:flex-start; gap:10px; color:#dedee3; font-size:14px; line-height:1.4 }
+    .check-row input { margin-top:3px; accent-color:var(--gold) }
+    .gift-box { display:none; padding:12px; border:1px solid #51492f; border-radius:12px; background:#211f18 }
+    .gift-box.show { display:block }
+    .notice { margin:12px 0; color:#c3c4cb; font-size:12px; line-height:1.5 }
+    .status { min-height:20px; margin:9px 0; color:#f1d994; font-size:13px; line-height:1.4 }
+    .send-btn { width:100%; min-height:48px; border:0; border-radius:12px; color:#062b14; background:#25d366; font:750 15px system-ui,sans-serif; cursor:pointer }
+    .send-btn:disabled { opacity:.5; cursor:not-allowed }
+
+    /* Catálogo CPM: módulo añadido, independiente del contenido original. */
+    .catalog { width:min(100%,760px); margin:38px auto 0; padding:22px; border:1px solid var(--line); border-radius:22px; background:linear-gradient(145deg,#15171e,#0e1015); text-align:left; box-shadow:0 18px 50px #0005 }
+    .catalog h2 { margin:0; font-size:25px; text-align:center }
+    .catalog-lead { margin:7px 0 18px; color:var(--muted); font-size:13px; text-align:center; line-height:1.5 }
+    .catalog-tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:13px }
+    .catalog-tab { min-height:42px; border:1px solid #363843; border-radius:11px; color:#e9e9ed; background:#1a1c23; font:650 13px system-ui; cursor:pointer }
+    .catalog-tab.active { border-color:var(--gold); color:#f5e5b6; background:#29251a }
+    .catalog-search { width:100%; margin-bottom:12px; padding:12px 14px; border:1px solid #373943; border-radius:11px; color:#fff; background:#0b0d12; font:14px system-ui }
+    .catalog-meta { display:flex; justify-content:space-between; gap:12px; margin:0 2px 12px; color:var(--muted); font-size:12px }
+    .color-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(135px,1fr)); gap:9px }
+    .color-card { min-width:0; overflow:hidden; border:1px solid #30323c; border-radius:12px; background:#191b22 }
+    .swatch { height:54px; border-bottom:1px solid #ffffff20 }
+    .color-info { padding:9px }
+    .color-name { display:block; overflow:hidden; color:#f0f0f3; font-size:12px; font-weight:650; text-overflow:ellipsis; white-space:nowrap }
+    .color-code { display:block; margin:3px 0 8px; color:#b9bac3; font:12px ui-monospace,monospace }
+    .copy-color { width:100%; min-height:30px; border:1px solid #51492f; border-radius:8px; color:#f1d994; background:#252219; font:650 11px system-ui; cursor:pointer }
+    .copy-color:focus-visible,.catalog-tab:focus-visible { outline:2px solid var(--gold); outline-offset:2px }
+    .catalog-note { margin:14px 2px 0; color:#a9abb5; font-size:11px; line-height:1.5 }
+    .empty-results { grid-column:1/-1; padding:24px; color:var(--muted); text-align:center }
+    @media (max-width:520px) { body { padding:28px 14px 100px } .contact-fab { right:14px; bottom:14px; min-height:54px } .dialog { padding:21px } .catalog { padding:16px } .catalog-tabs { grid-template-columns:1fr } .color-grid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; animation:none!important; scroll-behavior:auto!important } }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="avatar" src="mawlamf-logo.jpeg" alt="Logo de MAWLAMF">
+    <h1>mawlamf.cpm</h1>
+    <p class="tagline">Todo lo que buscas🔥</p>
+    <p class="hint">Encuentra tus enlaces aquí</p>
+    <nav class="links" aria-label="Enlaces de MAWLAMF">
+      <a class="link" href="https://www.mediafire.com/file/kwgnueepi1l2ba1/MAWL+GG.zip/file" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">⬇</span><span class="copy"><span class="title">Descargar GG, espacio y script</span><span class="sub">MAWLAMF GG en MediaFire</span></span><span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="link ig" href="https://www.instagram.com/mawlamf_cpm?bqrl=ODgzZnhjdWtwdzEz" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.3" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="2"/><circle cx="17.8" cy="6.5" r="1.2" fill="currentColor"/></svg></span><span class="copy"><span class="title">Sígueme en Instagram</span><span class="sub">@mawlamf_cpm</span></span><span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="link wa" href="https://chat.whatsapp.com/C84wovUgMsjL6457tfSg4b?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.85 9.85 0 0 0-8.48 14.86L2.2 22l5.28-1.38A9.86 9.86 0 1 0 12.04 2Zm0 17.93a8.02 8.02 0 0 1-4.09-1.12l-.3-.18-3.14.82.84-3.06-.2-.32a8.04 8.04 0 1 1 6.89 3.86Zm4.41-6.02c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.95-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.09 3.62.57.25 1.01.4 1.36.51.57.18 1.09.15 1.5.09.46-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg></span><span class="copy"><span class="title">Grupo de WhatsApp</span><span class="sub">Unete a mi Comunidad</span></span><span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </nav>
+    <footer>MAWLAMF · Todos tus enlaces en un solo lugar</footer>
+  </main>
+
+  <section class="catalog" id="catalogo-colores" aria-labelledby="catalogTitle">
+    <h2 id="catalogTitle">Biblioteca de colores CPM</h2>
+    <p class="catalog-lead">Busca, visualiza y copia códigos HEX para tus configuraciones.</p>
+    <div class="catalog-tabs" role="tablist" aria-label="Tipo de paleta">
+      <button class="catalog-tab active" type="button" data-palette="mate" role="tab" aria-selected="true">Mate · 100 tonos</button>
+      <button class="catalog-tab" type="button" data-palette="natural" role="tab" aria-selected="false">Natural · básicos</button>
+      <button class="catalog-tab" type="button" data-palette="luces" role="tab" aria-selected="false">Frenos y luces</button>
+    </div>
+    <input class="catalog-search" id="colorSearch" type="search" placeholder="Buscar color o HEX (ej. rojo, #FF0000)" aria-label="Buscar color">
+    <div class="catalog-meta"><span id="paletteName">Paleta mate</span><span id="colorCount">100 colores</span></div>
+    <div class="color-grid" id="colorGrid" aria-live="polite"></div>
+    <p class="catalog-note" id="catalogNote">Paleta mate de referencia: tonos propuestos para personalización. El aspecto final puede variar según los ajustes del juego y la iluminación.</p>
+  </section>
+
+  <button class="contact-fab" id="openContact" type="button" aria-haspopup="dialog" aria-controls="contactDialog" aria-label="Arrastra para mover. Pulsa para comunicarte">
+    <span class="bubble-icon" aria-hidden="true">☏</span> Comunícate conmigo
+  </button>
+  <div class="dialog-backdrop" id="contactDialog" role="presentation">
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <div class="dialog-head">
+        <div><h2 id="dialogTitle">Hablemos de Car Parking</h2><p class="dialog-intro">Cuéntame el motivo y prepararé un mensaje para WhatsApp.</p></div>
+        <button class="close" id="closeContact" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <form id="contactForm">
+        <div class="field"><label for="playerName">Tu nombre o usuario del juego</label><input id="playerName" name="playerName" type="text" maxlength="40" autocomplete="nickname" required placeholder="Ej. tu usuario de Car Parking"></div>
+        <div class="field"><label for="tiktokName">Tu usuario de TikTok</label><input id="tiktokName" name="tiktokName" type="text" maxlength="40" autocomplete="off" required placeholder="@tuusuario"></div>
+        <fieldset class="field" style="border:0;padding:0"><legend class="field-label">¿Ya me sigues en TikTok?</legend><div class="choices">
+          <label class="choice"><input type="radio" name="followsTikTok" value="Sí" required> Sí</label>
+          <label class="choice"><input type="radio" name="followsTikTok" value="No" required> No</label>
+        </div></fieldset>
+        <fieldset class="field" style="border:0;padding:0"><legend class="field-label">¿Por qué quieres comunicarte?</legend><div class="choices">
+          <label class="choice"><input type="radio" name="reason" value="Cambio" required> 1. Cambio</label>
+          <label class="choice"><input type="radio" name="reason" value="Venta"> 2. Venta</label>
+          <label class="choice"><input type="radio" name="reason" value="Duda"> 3. Duda</label>
+          <label class="choice"><input type="radio" name="reason" value="Regalo o similar"> 4. Regalo o similar</label>
+        </div></fieldset>
+        <div class="field"><label class="check-row"><input type="checkbox" id="ggWork"> <span>Mi consulta es sobre cambiar o trabajar con GG</span></label></div>
+        <fieldset class="field gift-box" id="ggOptions" style="border:0;padding:0"><legend class="field-label">¿En qué tipo de trabajo estás interesado?</legend><div class="choices">
+          <label class="choice"><input type="radio" name="ggType" value="Economía 💸"> 1. Economía 💸</label>
+          <label class="choice"><input type="radio" name="ggType" value="Cromos 🎨"> 2. Cromos 🎨</label>
+          <label class="choice"><input type="radio" name="ggType" value="Carros 🛻"> 3. Carros 🛻</label>
+          <label class="choice"><input type="radio" name="ggType" value="2300 HP 💨"> 4. 2300 HP 💨</label>
+        </div></fieldset>
+        <div class="field gift-box" id="giftBox"><label for="giftDetails">Cuéntame brevemente qué necesitas</label><textarea id="giftDetails" maxlength="300" placeholder="No compartas contraseñas ni datos personales"></textarea>
+          <p class="notice">Para solicitudes de regalo hay una espera visible de 20 segundos antes de abrir WhatsApp, para reducir mensajes repetidos.</p><div class="status" id="giftTimer" aria-live="polite"></div>
+        </div>
+        <p class="notice">No incluyas contraseñas ni información privada. Al continuar, se abrirá WhatsApp con el texto listo; tú decides si lo envías.</p>
+        <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+        <button class="send-btn" id="sendMessage" type="submit">Continuar a WhatsApp</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const dialog = document.getElementById('contactDialog');
+      const form = document.getElementById('contactForm');
+      const giftBox = document.getElementById('giftBox');
+      const ggOptions = document.getElementById('ggOptions');
+      const ggWork = document.getElementById('ggWork');
+      const giftTimer = document.getElementById('giftTimer');
+      const status = document.getElementById('formStatus');
+      const giftDetails = document.getElementById('giftDetails');
+      const phone = '527298280623';
+      const cooldownMs = 20_000;
+      const maxAttempts = 3;
+      const attemptWindowMs = 5 * 60_000;
+      let giftReadyAt = 0;
+      let timerId;
+
+      function attempts() {
+        try { return JSON.parse(localStorage.getItem('mawlamfContactAttempts') || '[]').filter(t => Date.now() - t < attemptWindowMs); }
+        catch { return []; }
+      }
+      function saveAttempt() {
+        const list = attempts(); list.push(Date.now());
+        try { localStorage.setItem('mawlamfContactAttempts', JSON.stringify(list)); } catch {}
+      }
+      function selectedReason() { return form.querySelector('input[name="reason"]:checked')?.value || ''; }
+      function updateReason() {
+        const isGift = selectedReason() === 'Regalo o similar';
+        giftBox.classList.toggle('show', isGift);
+        giftDetails.required = isGift;
+        giftReadyAt = isGift ? Date.now() + cooldownMs : 0;
+        clearInterval(timerId);
+        giftTimer.textContent = isGift ? 'Espera 20 segundos para continuar.' : '';
+        if (isGift) {
+          timerId = setInterval(() => {
+            const left = Math.max(0, Math.ceil((giftReadyAt - Date.now()) / 1000));
+            giftTimer.textContent = left ? 'Podrás continuar en ' + left + ' s.' : 'Ya puedes continuar.';
+            if (!left) clearInterval(timerId);
+          }, 250);
+        }
+      }
+      const fab = document.getElementById('openContact');
+      let fabMoved = false, dragStart = null;
+      fab.addEventListener('click', () => {
+        if (fabMoved) { fabMoved = false; return; }
+        dialog.classList.add('open'); document.getElementById('playerName').focus();
+      });
+      fab.addEventListener('pointerdown', e => {
+        if (e.button !== undefined && e.button !== 0) return;
+        const rect = fab.getBoundingClientRect();
+        dragStart = {x:e.clientX,y:e.clientY,left:rect.left,top:rect.top};
+        fabMoved = false; fab.setPointerCapture(e.pointerId);
+      });
+      fab.addEventListener('pointermove', e => {
+        if (!dragStart) return;
+        const dx=e.clientX-dragStart.x, dy=e.clientY-dragStart.y;
+        if (Math.abs(dx)+Math.abs(dy)>5) { fabMoved=true; fab.classList.add('dragging'); }
+        if (!fabMoved) return;
+        const x=Math.max(0,Math.min(innerWidth-fab.offsetWidth,dragStart.left+dx));
+        const y=Math.max(0,Math.min(innerHeight-fab.offsetHeight,dragStart.top+dy));
+        fab.style.left=x+'px'; fab.style.top=y+'px'; fab.style.right='auto'; fab.style.bottom='auto';
+      });
+      function endFabDrag(){dragStart=null;fab.classList.remove('dragging');}
+      fab.addEventListener('pointerup',endFabDrag); fab.addEventListener('pointercancel',endFabDrag);
+      document.getElementById('closeContact').addEventListener('click',()=>dialog.classList.remove('open'));
+      dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.classList.remove('open');});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')dialog.classList.remove('open');});
+      form.querySelectorAll('input[name="reason"]').forEach(el=>el.addEventListener('change',updateReason));
+      ggWork.addEventListener('change',()=>{
+        ggOptions.classList.toggle('show',ggWork.checked);
+        ggOptions.querySelectorAll('input[name="ggType"]').forEach(el=>{el.required=ggWork.checked;});
+        if(!ggWork.checked)ggOptions.querySelectorAll('input[name="ggType"]').forEach(el=>{el.checked=false;});
+      });
+      form.addEventListener('submit',e=>{
+        e.preventDefault(); status.textContent='';
+        const reason=selectedReason();
+        if(reason==='Regalo o similar'&&Date.now()<giftReadyAt){status.textContent='Espera a que termine el contador para continuar.';return;}
+        const recent=attempts();
+        if(recent.length>=maxAttempts){
+          const remaining=Math.ceil((attemptWindowMs-(Date.now()-recent[0]))/60_000);
+          status.textContent='Se alcanzó el límite de 3 intentos. Intenta de nuevo en aproximadamente '+remaining+' min.';return;
+        }
+        const name=document.getElementById('playerName').value.trim();
+        const tiktok=document.getElementById('tiktokName').value.trim();
+        const follows=form.querySelector('input[name="followsTikTok"]:checked')?.value||'';
+        const gg=ggWork.checked?'Sí':'No';
+        const ggType=ggWork.checked?(form.querySelector('input[name="ggType"]:checked')?.value||''):'';
+        const detail=reason==='Regalo o similar'?giftDetails.value.trim():'';
+        const message=[
+          'Hola, te contacto desde mawlamf.cpm.','Usuario/nombre: '+name,'Usuario de TikTok: '+tiktok,
+          '¿Ya sigue en TikTok?: '+follows,'Motivo: '+reason,
+          '¿Consulta sobre cambiar o trabajar con GG?: '+gg,
+          ggType?'Tipo de trabajo: '+ggType:'',detail?'Detalle: '+detail:''
+        ].filter(Boolean).join('\n');
+        saveAttempt();
+        window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+        status.textContent='WhatsApp se abrió con el mensaje preparado. Revisa el texto y toca Enviar allí.';
+      });
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const mateHex = [
+        '#F2E8D8','#D9C7A5','#B8A58A','#8E8172','#5D554D','#34302C','#EEE9E1','#C9C5BE','#A5A19A','#77736D',
+        '#F3D7D2','#E8B8B1','#D99A91','#C77B73','#A95D58','#7D4544','#F4C8C2','#EBA69F','#D9827B','#B95F5A',
+        '#F4D6DE','#E9B5C5','#D98DA8','#C66C8C','#A94D70','#77364F','#F0C9D9','#DFA2BC','#C77B9C','#A9577B',
+        '#E5D8F0','#C9B6DF','#A991C8','#8973AC','#6B568D','#493B64','#D8C9ED','#B7A0D7','#967CC0','#755C9E',
+        '#D8DDF2','#B7C1E5','#929FD0','#6F7FB5','#4F5F91','#343F66','#D1E1F0','#A9C9E2','#7EA9CF','#557FA8',
+        '#CDE9EA','#A7D5D7','#7FBABD','#55999D','#397579','#285154','#CDE8D9','#A8D2B9','#7FB391','#56896A',
+        '#D5E8C5','#B6D29B','#91B36E','#6D914E','#4F6D38','#E5E8BD','#C9D18A','#AAB45F','#858F42','#626B30',
+        '#F0E2B7','#E2CB83','#CDB15D','#AA9145','#806B35','#F1D3A8','#DDB77B','#C39658','#9B7444','#705333',
+        '#E9C7A8','#D5A27D','#BD805E','#9D6249','#754638','#E6D0C0','#C9A88F','#A9826B','#826452','#5B473D',
+        '#F0B8A0','#DE9276','#C96D55','#A94E3C','#78372E','#D6D6D6','#B5B5B5','#929292','#6E6E6E','#484848'
+      ];
+      const naturalHex = [
+        ['Blanco','#FFFFFF'],['Negro','#000000'],['Gris claro','#D3D3D3'],['Gris oscuro','#555555'],
+        ['Rojo','#FF0000'],['Rojo oscuro','#8B0000'],['Naranja','#FFA500'],['Amarillo','#FFFF00'],
+        ['Verde','#008000'],['Verde lima','#7CFC00'],['Azul','#0000FF'],['Azul marino','#000080'],
+        ['Celeste','#87CEEB'],['Cyan','#00FFFF'],['Turquesa','#40E0D0'],['Morado','#800080'],
+        ['Violeta','#8A2BE2'],['Rosa','#FFC0CB'],['Magenta','#FF00FF'],['Marrón','#8B4513']
+      ];
+      const lights = [
+        ['Rojo','#FF201F'],['Naranja','#FF5826'],['Amarillo','#FFFF00'],
+        ['Verde','#47FF3D'],['Azul','#28F0FF'],['Cyan','#51FDFF'],
+        ['Púrpura','#2222FF'],['Rosa','#FF1FCF'],['Blanco','#FFFFFF']
+      ];
+      const palettes = {
+        mate: mateHex.map((hex,i)=>({name:'Mate '+String(i+1).padStart(3,'0'),hex})),
+        natural: naturalHex.map(([name,hex])=>({name,hex})),
+        luces: lights.map(([name,hex])=>({name,hex}))
+      };
+      const grid=document.getElementById('colorGrid');
+      const search=document.getElementById('colorSearch');
+      const count=document.getElementById('colorCount');
+      const paletteName=document.getElementById('paletteName');
+      const note=document.getElementById('catalogNote');
+      let current='mate';
+      function render(){
+        const term=search.value.trim().toLowerCase();
+        const list=palettes[current].filter(c=>c.name.toLowerCase().includes(term)||c.hex.toLowerCase().includes(term));
+        count.textContent=list.length+' de '+palettes[current].length+' colores';
+        grid.replaceChildren();
+        if(!list.length){const empty=document.createElement('div');empty.className='empty-results';empty.textContent='No se encontraron colores.';grid.append(empty);return;}
+        list.forEach(color=>{
+          const card=document.createElement('article');card.className='color-card';
+          const swatch=document.createElement('div');swatch.className='swatch';swatch.style.background=color.hex;
+          const info=document.createElement('div');info.className='color-info';
+          const name=document.createElement('span');name.className='color-name';name.textContent=color.name;
+          const code=document.createElement('span');code.className='color-code';code.textContent=color.hex;
+          const button=document.createElement('button');button.className='copy-color';button.type='button';button.textContent='Copiar HEX';
+          button.addEventListener('click',async()=>{
+            try{await navigator.clipboard.writeText(color.hex);button.textContent='¡Copiado!';}
+            catch{const temp=document.createElement('textarea');temp.value=color.hex;document.body.append(temp);temp.select();document.execCommand('copy');temp.remove();button.textContent='¡Copiado!';}
+            setTimeout(()=>button.textContent='Copiar HEX',1200);
+          });
+          info.append(name,code,button);card.append(swatch,info);grid.append(card);
+        });
+      }
+      document.querySelectorAll('.catalog-tab').forEach(tab=>tab.addEventListener('click',()=>{
+        current=tab.dataset.palette;
+        document.querySelectorAll('.catalog-tab').forEach(t=>{const active=t===tab;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active));});
+        paletteName.textContent={mate:'Paleta mate',natural:'Paleta natural',luces:'Frenos y luces'}[current];
+        note.textContent=current==='luces'
+          ?'Para frenos y luces se muestran únicamente los colores aplicables a principal y espectacular; se omite reflejo.'
+          :current==='mate'
+          ?'Paleta mate de referencia: 100 tonos propuestos para personalización. No son presets oficiales verificados; el aspecto final puede variar según el juego.'
+          :'Paleta natural con 20 colores básicos. Los códigos son referencias HEX y pueden verse distintos dentro del juego.';
+        search.value='';render();
+      }));
+      search.addEventListener('input',render);
+      render();
+    })();
+  </script>
+</body>
+</html>
